@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <title>Quallenalarm</title>
-<meta name="claude:search" content="Quallenalarm ist ein Knobelspiel nach dem Minesweeper-Prinzip für Kinder und Erwachsene. Man deckt Felder auf, Zahlen verraten, wie viele Quallen angrenzen, und markiert verdächtige Felder mit Bojen. Drei Stufen, Bestzeiten, Geräusche, Optik Meer oder klassisches Grau.">
+<meta name="claude:search" content="Quallenalarm ist ein Knobelspiel nach dem Minesweeper-Prinzip für Kinder und Erwachsene. Man deckt Felder auf, Zahlen verraten, wie viele Quallen angrenzen, und markiert verdächtige Felder mit Bojen. Drei Stufen, Bestzeiten, Geräusche. Optik Meer, klassisches Grau oder Weltraum mit Aliens und Satellitenschüsseln.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Saira:wght@400;600;700&display=swap">
 <style>
 :root{--bg:#0a5566;--panel:#073f4d;--ink:#e3f5f0;--go:#e3f5f0;--goink:#062f3a;--on:#ffc233;--onink:#062f3a;--shut:#2a93a0;--hi:#5bb9c0;--lo:#1c7280;--open:#ecdfba;--line:#d8c896}
+body.all{--bg:#17131f;--panel:#352b3d;--ink:#f3e9df;--go:#f3e9df;--goink:#17131f;--on:#ffd45e;--onink:#2b1d00;--shut:#b9552f;--hi:#db8155;--lo:#803519;--open:#ecdfd0;--line:#d3c0aa}
 body.grau{--bg:#b9b9b9;--panel:#cfcfcf;--ink:#111;--go:#e4e4e4;--goink:#111;--on:#24457a;--onink:#fff;--shut:#c6c6c6;--hi:#fff;--lo:#7d7d7d;--open:#d9d9d9;--line:#a2a2a2}
 *{box-sizing:border-box;min-width:0}html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Saira,system-ui,sans-serif;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overflow-x:clip}
@@ -21,6 +22,8 @@ button.go{background:var(--go);color:var(--goink);width:100%;min-height:56px;fon
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="qualle" viewBox="0 0 40 40"><path fill="none" stroke="#c93f7e" stroke-width="3" stroke-linecap="round" d="M11 21q-4 6 0 9t0 7M17 22q-3 6 0 9t0 6M23 22q3 6 0 9t0 6M29 21q4 6 0 9t0 7"/><path fill="#f07bab" d="M4 21C4 9 11 3 20 3s16 6 16 18q-4 4-8 0-4 4-8 0-4 4-8 0-4 4-8 0z"/><path fill="#c93f7e" opacity=".45" d="M24 3.500Q36 7 36 21q-4 4-8 0Q30 10 24 3.500z"/><circle cx="14" cy="14" r="2.300" fill="#40112a"/><circle cx="24" cy="14" r="2.300" fill="#40112a"/><path fill="none" stroke="#40112a" stroke-width="1.800" stroke-linecap="round" d="M16.500 18q2.500 2 5 0"/></symbol>
 <symbol id="boje" viewBox="0 0 40 40"><path fill="#333c40" d="M18.500 3h3v8h-3z"/><path fill="#ffc233" d="M21 3l9 3.500-9 3.500z"/><path fill="#e8432e" d="M14 10h12l5 22H9z"/><path fill="#fff" d="M12.200 18h15.600l1.600 7H10.600z"/><path fill="#7d1c10" opacity=".35" d="M22 10h4l5 22h-7z"/><path fill="#333c40" d="M6 31h28q-2 6-8 6H14q-6 0-8-6z"/></symbol>
+<symbol id="alien" viewBox="0 0 40 40"><path fill="none" stroke="#4fae6b" stroke-width="2.500" stroke-linecap="round" d="M14 9q-1-5-5-6M26 9q1-5 5-6"/><circle cx="8.500" cy="3.500" r="2.500" fill="#ffd45e"/><circle cx="31.500" cy="3.500" r="2.500" fill="#ffd45e"/><path fill="#8fe3a4" d="M20 7c10 0 15 6 15 13 0 9-8 17-15 17S5 29 5 20C5 13 10 7 20 7z"/><path fill="#4fae6b" opacity=".45" d="M25 7.500Q35 10 35 20c0 9-8 17-15 17q12-11 5-29.500z"/><ellipse cx="13" cy="20" rx="4.500" ry="6" fill="#12251a" transform="rotate(-14 13 20)"/><ellipse cx="27" cy="20" rx="4.500" ry="6" fill="#12251a" transform="rotate(14 27 20)"/><circle cx="14" cy="17.500" r="1.600" fill="#fff"/><circle cx="26" cy="17.500" r="1.600" fill="#fff"/><path fill="none" stroke="#12251a" stroke-width="1.800" stroke-linecap="round" d="M17 30q3 2.500 6 0"/></symbol>
+<symbol id="sat" viewBox="0 0 40 40"><path fill="#5d6675" d="M17 24h6l5 13H12z"/><path fill="#3f4754" d="M21 24h2l5 13h-6z"/><path fill="#f4f6fa" d="M6 8q-3 14 8 20t20-1z"/><path fill="#aeb8c8" d="M6 8q3 13 28 19-4 4-9 4Q34 27 6 8z"/><path fill="none" stroke="#5d6675" stroke-width="2.200" stroke-linecap="round" d="M19 18l8-9"/><circle cx="27.500" cy="8.500" r="3" fill="#e8432e"/><path fill="none" stroke="#e8432e" stroke-width="2.200" stroke-linecap="round" d="M31 3q4 2 4 7"/></symbol>
 </svg>
 
 <style>
@@ -28,6 +31,7 @@ button.go{background:var(--go);color:var(--goink);width:100%;min-height:56px;fon
 #start>svg{display:block;width:100vw;margin-inline:calc(50% - 50vw);height:32vh;min-height:180px}
 .snd{width:48px;padding:10px;flex:none}.snd svg{display:block;width:28px;height:28px}
 .snd path[class]{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.snd .off,.mute .snd .on{display:none}.mute .snd .off{display:block}
+.welt,.all .see{display:none!important}.all .welt{display:block!important}
 #start>.snd{position:absolute;top:12px;right:16px}
 fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 10px}
 fieldset.two{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -37,11 +41,12 @@ fieldset input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin
 fieldset span{display:block;height:100%;background:var(--panel);border-radius:8px;padding:10px 12px}
 fieldset b{display:block;font-size:17px}
 :checked+span{background:var(--on);color:var(--onink)}:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
-.how{display:grid;gap:6px}.how p{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:center;font-size:15px;line-height:1.3}.how svg,.how em{width:30px;height:30px}
+.who{font-style:normal}
+.how{display:grid;gap:6px}.how p span{display:block}.how p{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:center;font-size:15px;line-height:1.3}.how svg,.how em{width:30px;height:30px}
 .how em{background:#ecdfba;color:#1d5fa8;font:700 20px/30px Saira,sans-serif;text-align:center;border-radius:4px}
 </style>
 <main id="start">
-<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<svg class="see" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#57bcc2"/><stop offset="1" stop-color="#0d6273"/></linearGradient></defs>
 <path fill="#ffd98f" d="M-800-200h2000v240H-800z"/><path fill="url(#g)" d="M-800 40q25-10 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0V300H-800z"/>
 <path fill="#e3f5f0" opacity=".13" d="M60 40h50L40 260H-60zM180 40h30l-20 220h-70zM300 40h46l70 220h-90z"/>
@@ -49,18 +54,29 @@ fieldset b{display:block;font-size:17px}
 <use href="#qualle" x="150" y="76" width="122" height="122"/><use href="#qualle" x="292" y="118" width="64" height="64" opacity=".85"/><use href="#qualle" x="18" y="140" width="46" height="46" opacity=".6"/>
 <path fill="#ecdfba" d="M-800 262V236Q-300 214 0 232T220 226 400 236 1200 224v80H-800z"/><path fill="#cdbb87" d="M-800 262v-8Q0 238 200 246t1000-4v60H-800z"/>
 <path fill="#1f7a5a" d="M340 238q-14-24 0-46 10 24 4 46zM356 238q-6-20 10-36 4 20-4 36zM24 236q-10-18 2-34 8 18 2 34z"/></svg>
+<svg class="welt" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path fill="#17131f" d="M-800-200h2000v700H-800z"/><path fill="#2a2136" d="M-800 20Q100 190 1200-60V60Q200 250-800 130z" opacity=".8"/>
+<g fill="#f3e9df" ><circle cx="-550" cy="78" r="0.5"/><circle cx="-129" cy="2" r="1.2"/><circle cx="646" cy="4" r="0.9"/><circle cx="602" cy="77" r="0.5"/><circle cx="827" cy="119" r="0.5"/><circle cx="175" cy="138" r="1.9"/><circle cx="218" cy="158" r="0.6"/><circle cx="62" cy="146" r="0.5"/><circle cx="-181" cy="105" r="0.5"/><circle cx="-225" cy="51" r="0.5"/><circle cx="923" cy="110" r="1.1"/><circle cx="562" cy="134" r="0.7"/><circle cx="33" cy="64" r="0.7"/><circle cx="98" cy="4" r="0.5"/><circle cx="509" cy="75" r="0.6"/><circle cx="824" cy="92" r="1.7"/><circle cx="185" cy="9" r="0.5"/><circle cx="253" cy="56" r="0.5"/><circle cx="521" cy="86" r="1.3"/><circle cx="503" cy="-5" r="2.0"/><circle cx="614" cy="43" r="2.0"/><circle cx="-55" cy="83" r="1.1"/><circle cx="-73" cy="22" r="0.5"/><circle cx="-513" cy="3" r="0.8"/><circle cx="856" cy="83" r="0.8"/><circle cx="149" cy="85" r="1.4"/><circle cx="380" cy="14" r="2.0"/><circle cx="-405" cy="53" r="0.7"/><circle cx="48" cy="76" r="0.5"/><circle cx="201" cy="110" r="1.2"/><circle cx="688" cy="118" r="1.7"/><circle cx="-121" cy="12" r="0.5"/><circle cx="-170" cy="162" r="1.0"/><circle cx="567" cy="103" r="0.5"/><circle cx="50" cy="86" r="0.5"/><circle cx="-325" cy="44" r="0.6"/><circle cx="892" cy="106" r="0.5"/><circle cx="-444" cy="106" r="0.5"/><circle cx="526" cy="63" r="0.5"/><circle cx="408" cy="23" r="0.5"/><circle cx="-547" cy="67" r="1.0"/><circle cx="644" cy="-6" r="1.0"/><circle cx="663" cy="107" r="1.1"/><circle cx="165" cy="84" r="0.5"/><circle cx="496" cy="28" r="0.7"/><circle cx="119" cy="63" r="0.5"/><circle cx="218" cy="-5" r="2.0"/><circle cx="665" cy="157" r="0.7"/><circle cx="-9" cy="65" r="1.9"/><circle cx="622" cy="52" r="0.5"/><circle cx="-292" cy="151" r="1.7"/><circle cx="239" cy="125" r="1.0"/><circle cx="119" cy="11" r="0.5"/><circle cx="-104" cy="155" r="0.5"/><circle cx="-469" cy="57" r="0.9"/><circle cx="813" cy="2" r="0.5"/><circle cx="-62" cy="74" r="0.8"/><circle cx="778" cy="85" r="1.5"/><circle cx="95" cy="26" r="0.6"/><circle cx="243" cy="7" r="0.5"/><circle cx="798" cy="5" r="0.5"/><circle cx="661" cy="128" r="1.4"/><circle cx="273" cy="18" r="0.5"/><circle cx="373" cy="92" r="0.5"/><circle cx="-182" cy="105" r="0.5"/><circle cx="831" cy="-7" r="2.0"/><circle cx="902" cy="153" r="0.6"/><circle cx="-28" cy="119" r="1.4"/><circle cx="289" cy="152" r="0.6"/><circle cx="-430" cy="13" r="0.5"/><circle cx="-107" cy="17" r="1.2"/><circle cx="411" cy="56" r="1.8"/><circle cx="-429" cy="24" r="1.1"/><circle cx="345" cy="68" r="0.5"/><circle cx="759" cy="116" r="0.5"/><circle cx="543" cy="112" r="0.5"/><circle cx="-19" cy="-7" r="0.6"/><circle cx="661" cy="-4" r="0.7"/><circle cx="340" cy="115" r="1.0"/><circle cx="676" cy="41" r="1.5"/><circle cx="842" cy="111" r="0.7"/><circle cx="19" cy="29" r="0.7"/><circle cx="-190" cy="18" r="0.5"/><circle cx="145" cy="125" r="0.9"/><circle cx="793" cy="27" r="0.5"/><circle cx="944" cy="25" r="0.5"/><circle cx="63" cy="107" r="0.8"/><circle cx="-526" cy="165" r="0.5"/><circle cx="-234" cy="127" r="0.7"/><circle cx="301" cy="79" r="1.4"/><circle cx="178" cy="97" r="1.1"/><circle cx="-133" cy="143" r="0.9"/><circle cx="-153" cy="167" r="0.7"/><circle cx="690" cy="112" r="0.6"/><circle cx="-493" cy="114" r="1.7"/><circle cx="-75" cy="96" r="0.7"/><circle cx="-37" cy="55" r="0.8"/><circle cx="-388" cy="133" r="0.9"/><circle cx="-181" cy="100" r="0.6"/><circle cx="538" cy="-2" r="2.1"/><circle cx="648" cy="84" r="0.9"/><circle cx="-363" cy="169" r="0.8"/><circle cx="228" cy="13" r="0.9"/><circle cx="428" cy="-12" r="1.2"/><circle cx="588" cy="46" r="0.5"/><circle cx="96" cy="-3" r="0.5"/><circle cx="-71" cy="37" r="1.5"/><circle cx="698" cy="128" r="0.6"/><circle cx="62" cy="93" r="0.5"/><circle cx="373" cy="28" r="1.6"/><circle cx="439" cy="90" r="0.5"/><circle cx="-265" cy="156" r="0.7"/><circle cx="61" cy="-5" r="0.6"/><circle cx="340" cy="12" r="0.8"/><circle cx="309" cy="92" r="0.5"/><circle cx="93" cy="67" r="1.0"/><circle cx="-28" cy="51" r="0.5"/><circle cx="468" cy="16" r="1.9"/><circle cx="552" cy="0" r="0.5"/><circle cx="-482" cy="0" r="0.8"/><circle cx="40" cy="83" r="0.5"/><circle cx="-341" cy="142" r="1.6"/><circle cx="-189" cy="148" r="1.0"/><circle cx="127" cy="1" r="0.9"/><circle cx="-182" cy="61" r="0.8"/><circle cx="218" cy="144" r="0.5"/><circle cx="-271" cy="104" r="1.9"/><circle cx="126" cy="84" r="0.5"/><circle cx="-225" cy="77" r="0.6"/><circle cx="154" cy="33" r="0.8"/><circle cx="533" cy="-14" r="0.6"/><circle cx="-222" cy="166" r="0.5"/><circle cx="609" cy="29" r="0.8"/><circle cx="-109" cy="100" r="1.9"/><circle cx="867" cy="158" r="1.9"/><circle cx="136" cy="19" r="1.3"/><circle cx="578" cy="62" r="1.2"/><circle cx="600" cy="29" r="0.5"/><circle cx="-510" cy="166" r="0.5"/><circle cx="104" cy="-1" r="0.6"/><circle cx="278" cy="169" r="0.6"/><circle cx="943" cy="50" r="0.5"/><circle cx="-57" cy="49" r="0.5"/><circle cx="-320" cy="135" r="0.7"/><circle cx="744" cy="128" r="0.6"/><circle cx="638" cy="2" r="0.5"/><circle cx="-89" cy="112" r="1.8"/><circle cx="371" cy="106" r="0.6"/><circle cx="162" cy="145" r="1.7"/><circle cx="889" cy="-3" r="0.7"/></g>
+<circle cx="286" cy="66" r="13" fill="#d9d3e2"/><path fill="#aaa1ba" d="M286 79a13 13 0 0 0 9-22q3 17-17 19a13 13 0 0 0 8 3z"/>
+<circle cx="66" cy="66" r="24" fill="#e0a55f"/><path fill="#b0713a" d="M78 45a24 24 0 0 1-22 43q24-8 22-43z"/><path fill="none" stroke="#f0d3a3" stroke-width="4" d="M44 74Q12 92 26 94q22 0 66-32 24-20 4-19-6 1-12 4"/>
+<path fill="#8f3f20" d="M-800 260V190Q-200 160 60 190T400 178 1200 190v120H-800z"/>
+<ellipse cx="188" cy="206" rx="56" ry="13" fill="#5f2510"/><use href="#alien" x="146" y="128" width="84" height="84"/>
+<path fill="#b9552f" d="M-800 262V214Q-200 196 100 212 132 206 134 206q54 24 108 0 6-3 160 4T1200 206v90H-800z"/>
+<ellipse cx="60" cy="238" rx="24" ry="6" fill="#803519"/><ellipse cx="318" cy="244" rx="32" ry="7" fill="#803519"/>
+<use href="#sat" x="292" y="150" width="76" height="76"/></svg>
 <button class="snd" aria-label="Ton"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l6 5V4L7 9z"/><path class="on" d="M16 8.500q3 3.500 0 7M18.500 5.500q6 6.500 0 13"/><path class="off" d="M16 9l6 6M22 9l-6 6"/></svg></button>
-<h1>Quallenalarm</h1>
+<h1 id="title">Quallenalarm</h1>
 <div class="how">
-<p><em>2</em>Decke alle Felder ohne Qualle auf. Die Zahl sagt, wie viele Quallen direkt daneben sind.</p>
-<p><svg><use href="#boje"/></svg>Halte ein Feld gedrückt, um dort eine Boje zu setzen.</p></div>
+<p><em>2</em><span id="how1"></span></p>
+<p><svg><use class="mk" href="#boje"/></svg><span id="how2"></span></p></div>
 <fieldset><legend>Stufe</legend>
-<label><input type="radio" name="lv" id="l0" checked><span><b>Leicht</b>10 Quallen<br><small id="r0"></small></span></label>
-<label><input type="radio" name="lv" id="l1"><span><b>Mittel</b>18 Quallen<br><small id="r1"></small></span></label>
-<label><input type="radio" name="lv" id="l2"><span><b>Schwer</b>34 Quallen<br><small id="r2"></small></span></label></fieldset>
-<fieldset class="two"><legend>Optik</legend>
+<label><input type="radio" name="lv" id="l0" checked><span><b>Leicht</b>10 <i class="who"></i><br><small id="r0"></small></span></label>
+<label><input type="radio" name="lv" id="l1"><span><b>Mittel</b>18 <i class="who"></i><br><small id="r1"></small></span></label>
+<label><input type="radio" name="lv" id="l2"><span><b>Schwer</b>34 <i class="who"></i><br><small id="r2"></small></span></label></fieldset>
+<fieldset id="looks"><legend>Optik</legend>
 <label><input type="radio" name="look" id="meer" checked><span><b>Meer</b></span></label>
-<label><input type="radio" name="look" id="grau"><span><b>Klassisch grau</b></span></label></fieldset>
+<label><input type="radio" name="look" id="grau"><span><b>Klassisch</b></span></label>
+<label><input type="radio" name="look" id="all"><span><b>Weltraum</b></span></label></fieldset>
 <button class="go" id="begin">Los geht’s</button>
 <a href="https://robs-workshop.github.io/" style="align-self:center;color:inherit;font-weight:600;padding:10px 14px">Alle Spiele</a>
 </main>
@@ -76,7 +92,7 @@ header .snd{margin-left:auto}
 #board svg{width:92%;height:92%;display:block;pointer-events:none}
 #board .o{background:var(--open);border:1px solid var(--line);cursor:default}
 #board .n1{color:#1d5fa8}#board .n2{color:#1f7038}#board .n3{color:#c22f1c}#board .n4{color:#5b2d91}#board .n5{color:#8a3b12}#board .n6{color:#0b626b}#board .n7{color:#222}#board .n8{color:#555}
-#board .q{background:#0d6273;border:1px solid #094553}#board .hit{background:#ffc233;border-color:#ffc233}
+#board .q{background:#0d6273;border:1px solid #094553}.all #board .q:not(.hit){background:#2b2233;border-color:#2b2233}#board .hit{background:#ffc233;border-color:#ffc233}
 #board .bad{position:relative}#board .bad::after{content:"";position:absolute;width:120%;height:3px;background:#111;transform:rotate(45deg)}
 #board .pop svg{animation:pop .25s}@keyframes pop{from{transform:scale(1.8)}}
 .mode{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mode button{min-height:56px;display:flex;align-items:center;justify-content:center;gap:8px}.mode svg{width:28px;height:28px}
@@ -84,11 +100,11 @@ header .snd{margin-left:auto}
 #done{display:grid;grid-template-columns:2fr 1fr;gap:8px}#done button{min-height:56px}
 </style>
 <main id="play" hidden>
-<header><div aria-label="Bojen übrig"><svg><use href="#boje"/></svg><span id="rest"></span></div><div aria-label="Zeit"><span id="time"></span></div>
+<header><div aria-label="Noch zu markieren"><svg><use class="mk" href="#boje"/></svg><span id="rest"></span></div><div aria-label="Zeit"><span id="time"></span></div>
 <button class="snd" aria-label="Ton"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l6 5V4L7 9z"/><path class="on" d="M16 8.500q3 3.500 0 7M18.500 5.500q6 6.500 0 13"/><path class="off" d="M16 9l6 6M22 9l-6 6"/></svg></button><button id="quit">Beenden</button></header>
 <p id="msg" role="status"></p>
 <div id="board"></div>
-<div class="mode" id="mode"><button id="mOpen">Aufdecken</button><button id="mBoje"><svg aria-hidden="true"><use href="#boje"/></svg>Boje</button></div>
+<div class="mode" id="mode"><button id="mOpen">Aufdecken</button><button id="mBoje"><svg aria-hidden="true"><use class="mk" href="#boje"/></svg><span id="mName"></span></button></div>
 <div id="done"><button class="go" id="again">Noch mal</button><button id="home">Zum Start</button></div>
 </main>
 
@@ -99,6 +115,10 @@ const LV=[{n:'Leicht',c:8,r:10,q:10},{n:'Mittel',c:9,r:13,q:18},{n:'Schwer',c:11
 // quallen: Positionen (leer bis zum ersten Aufdecken), open/boje: Listen von Feldern
 let S={screen:'start',lv:0,look:'meer',best:[null,null,null],quallen:[],open:[],boje:[],ms:0,end:'',hit:-1,mode:'open'};
 let t0=0,quitArm=false,armT,pop=-1,note='';
+// Texte und Bilder je Optik; „Meer“ und „Klassisch“ unterscheiden sich nur in den Farben
+const SEA={title:'Quallenalarm',who:'Quallen',pic:'qualle',mark:'boje',one:'Qualle',m:'Boje',lost:'Aua, eine Qualle! Noch mal?',how1:'Decke alle Felder ohne Qualle auf. Die Zahl sagt, wie viele Quallen direkt daneben sind.',how2:'Halte ein Feld gedrückt, um dort eine Boje zu setzen.',off:'Boje weg? Dann gedrückt halten.'};
+const SPACE={title:'Alienalarm',who:'Aliens',pic:'alien',mark:'sat',one:'Alien',m:'Schüssel',lost:'Huhu, ein Alien! Noch mal?',how1:'Decke alle Felder ohne Alien auf. Die Zahl sagt, wie viele Aliens direkt daneben sind.',how2:'Halte ein Feld gedrückt, um dort eine Satellitenschüssel aufzustellen.',off:'Schüssel weg? Dann gedrückt halten.'};
+const W=()=>S.look==='all'?SPACE:SEA;
 const L=()=>LV[S.lv],save=()=>{S.ms=now();if(t0)t0=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const now=()=>S.ms+(t0?Date.now()-t0:0),fmt=ms=>{const s=ms/1000|0;return(s/60|0)+':'+String(s%60).padStart(2,'0')};
 const near=i=>{const{c,r}=L(),o=[],x=i%c,y=i/c|0;for(let b=-1;b<2;b++)for(let a=-1;a<2;a++)if((a||b)&&x+a>=0&&x+a<c&&y+b>=0&&y+b<r)o.push((y+b)*c+x+a);return o};
@@ -112,23 +132,27 @@ function play(k){wake();if(mute||!ac)return;try{const t=ac.currentTime+.02;
   if(k==='open')tone(t,.08,'sine',420,760,.14);
   if(k==='wide')for(let i=0;i<6;i++)tone(t+i*.05,.09,'sine',360+i*70,640+i*90,.12);
   if(k==='boje')tone(t,.13,'triangle',300,170,.22);
-  if(k==='qualle'){for(let i=0;i<5;i++)tone(t+i*.06,.07,'square',900-i*90,240,.07);tone(t+.3,.6,'triangle',330,110,.2)}
+  if(k==='qualle'&&S.look==='all')[440,620,500,740,560,880].forEach((f,i,a)=>tone(t+i*.13,.15,'sine',f,a[i+1]||660,.17));
+  else if(k==='qualle'){for(let i=0;i<5;i++)tone(t+i*.06,.07,'square',900-i*90,240,.07);tone(t+.3,.6,'triangle',330,110,.2)}
   if(k==='win')[392,523.25,659.25,783.99].forEach((f,i)=>tone(t+i*.13,i===3?.6:.18,'triangle',f,f,.18));
 }catch(e){}}
 addEventListener('click',wake,true);
 function drawMute(){document.body.classList.toggle('mute',mute);for(const b of document.querySelectorAll('.snd'))b.setAttribute('aria-pressed',!mute)}
 for(const b of document.querySelectorAll('.snd'))b.onclick=()=>{mute=!mute;try{localStorage.setItem('schiffe-ton',mute?'aus':'an')}catch(e){}if(mute){ac?.close();ac=null}else play('open');drawMute()};
 
-function look(){document.body.classList.toggle('grau',S.look==='grau')}
+function look(){
+  for(const k of['grau','all'])document.body.classList.toggle(k,S.look===k);
+  const w=W();document.title=$('title').textContent=w.title;for(const k of['how1','how2'])$(k).textContent=w[k];$('mName').textContent=w.m;
+  for(const e of document.querySelectorAll('.who'))e.textContent=w.who;for(const e of document.querySelectorAll('.mk'))e.setAttribute('href','#'+w.mark)}
 function show(){$('start').hidden=S.screen!=='start';$('play').hidden=S.screen!=='play';look();if(S.screen==='start')drawStart();else{build();draw()}}
 function drawStart(){$('l'+S.lv).checked=true;$(S.look).checked=true;S.best.forEach((b,i)=>$('r'+i).textContent=b===null?'':'Bestzeit '+fmt(b))}
 function build(){const{c,r}=L(),b=$('board');b.style.setProperty('--c',c);b.style.setProperty('--r',r);b.innerHTML=Array.from({length:c*r},(_,i)=>`<button data-i="${i}"></button>`).join('')}
 function draw(){
   const{c,q}=L(),open=new Set(S.open),boje=new Set(S.boje),qu=new Set(S.quallen);
   [...$('board').children].forEach((b,i)=>{let k='',h='',a='verdeckt';
-    if(open.has(i)){const n=count(i);k='o n'+n;h=n||'';a=n?n+' Quallen daneben':'frei'}
-    else if(S.end==='lost'&&qu.has(i)&&!boje.has(i)){k='q'+(i===S.hit?' hit':'');h='<svg><use href="#qualle"/></svg>';a='Qualle'}
-    else if(boje.has(i)){k=(S.end==='lost'&&!qu.has(i)?'bad':'')+(i===pop?' pop':'');h='<svg><use href="#boje"/></svg>';a='Boje'}
+    if(open.has(i)){const n=count(i);k='o n'+n;h=n||'';a=n?n+' daneben':'frei'}
+    else if(S.end==='lost'&&qu.has(i)&&!boje.has(i)){k='q'+(i===S.hit?' hit':'');h=`<svg><use href="#${W().pic}"/></svg>`;a=W().one}
+    else if(boje.has(i)){k=(S.end==='lost'&&!qu.has(i)?'bad':'')+(i===pop?' pop':'');h=`<svg><use href="#${W().mark}"/></svg>`;a=W().m}
     const key=k+h;if(b.key!==key){b.key=key;b.className=k;b.innerHTML=h}b.setAttribute('aria-label',`Reihe ${(i/c|0)+1}, Spalte ${i%c+1}: ${a}`)});
   pop=-1;$('rest').textContent=q-S.boje.length;$('time').textContent=fmt(now());
   $('msg').textContent=note||(S.open.length?'':'Tippe irgendwo hin, das erste Feld ist immer sicher.');
@@ -142,7 +166,7 @@ function reveal(list){
   if(!t0)t0=Date.now();
   const open=new Set(S.open),boje=new Set(S.boje),before=open.size,go=list.filter(i=>!open.has(i)&&!boje.has(i));
   const hit=go.find(i=>S.quallen.includes(i));
-  if(hit!==undefined){finish('lost');S.hit=hit;note='Aua, eine Qualle! Noch mal?';play('qualle');save();return draw()}
+  if(hit!==undefined){finish('lost');S.hit=hit;note=W().lost;play('qualle');save();return draw()}
   while(go.length){const i=go.pop();if(open.has(i)||boje.has(i))continue;open.add(i);if(!count(i))go.push(...near(i))}
   S.open=[...open];note='';
   if(open.size===L().c*L().r-L().q){finish('won');S.boje=[...S.quallen];const b=S.best[S.lv],rec=b===null||S.ms<b;if(rec)S.best[S.lv]=S.ms;
@@ -157,7 +181,7 @@ function tap(i){
   if(S.open.includes(i)){   // Zahl antippen: sind genug Bojen gesetzt, die übrigen Nachbarn aufdecken
     const n=near(i),c=count(i);if(c&&n.filter(k=>S.boje.includes(k)).length===c&&n.some(k=>!S.open.includes(k)&&!S.boje.includes(k)))reveal(n);return}
   if(S.mode==='boje')return flag(i);
-  if(S.boje.includes(i)){note='Boje weg? Dann gedrückt halten.';return draw()}
+  if(S.boje.includes(i)){note=W().off;return draw()}
   reveal([i]);
 }
 let P=null;const B=$('board'),cell=e=>{const b=e.target.closest?.('[data-i]');return b?+b.dataset.i:-1};
@@ -176,7 +200,7 @@ const toStart=()=>{t0=0;S.screen='start';S.quallen=[];S.open=[];S.boje=[];quitAr
 $('home').onclick=toStart;
 $('quit').onclick=()=>{if(quitArm||!S.open.length)return toStart();quitArm=true;draw();clearTimeout(armT);armT=setTimeout(()=>{quitArm=false;if(S.screen==='play')draw()},3000)};
 for(const k of[0,1,2])$('l'+k).onchange=()=>{S.lv=k;save()};
-for(const k of['meer','grau'])$(k).onchange=()=>{S.look=k;look();save()};
+for(const k of['meer','grau','all'])$(k).onchange=()=>{S.look=k;look();save()};
 $('mOpen').onclick=()=>{S.mode='open';draw()};$('mBoje').onclick=()=>{S.mode='boje';draw()};
 setInterval(()=>{if(t0)$('time').textContent=fmt(now())},250);
 // Uhr steht, solange die App im Hintergrund ist
@@ -184,7 +208,10 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){if(t0){sav
 addEventListener('pagehide',()=>{if(t0)save()});
 
 function start(d){try{d=d?.best?d:JSON.parse(localStorage.getItem(KEY))}catch(e){d=null}if(d?.best)S={...S,...d};
-  if(S.screen==='play'&&S.end)note=S.end==='won'?`Geschafft in ${fmt(S.ms)}!`:'Aua, eine Qualle! Noch mal?';
+  // Bestzeiten aus dem früheren Weltraumalarm einmalig übernehmen; der alte Link öffnet gleich die Weltraum-Optik
+  try{const o=JSON.parse(localStorage.getItem('weltraum-v1'));if(o?.best){S.best=S.best.map((b,i)=>o.best[i]===null?b:b===null?o.best[i]:Math.min(b,o.best[i]));localStorage.removeItem('weltraum-v1')}}catch(e){}
+  if(location.hash==='#weltraum'){S.look='all';history.replaceState(null,'',location.pathname)}
+  if(S.screen==='play'&&S.end)note=S.end==='won'?`Geschafft in ${fmt(S.ms)}!`:W().lost;
   if(S.screen==='play'&&S.open.length&&!S.end&&!document.hidden)t0=Date.now();drawMute();show()}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>{save();return S});
 if(hot?.ready)hot.ready(start);else start(hot?.data);
