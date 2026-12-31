@@ -208,9 +208,9 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){if(t0){sav
 addEventListener('pagehide',()=>{if(t0)save()});
 
 function start(d){try{d=d?.best?d:JSON.parse(localStorage.getItem(KEY))}catch(e){d=null}if(d?.best)S={...S,...d};
-  // Bestzeiten aus dem früheren Weltraumalarm einmalig übernehmen; der alte Link öffnet gleich die Weltraum-Optik
+  // Bestzeiten aus dem früheren Weltraumalarm einmalig übernehmen
   try{const o=JSON.parse(localStorage.getItem('weltraum-v1'));if(o?.best){S.best=S.best.map((b,i)=>o.best[i]===null?b:b===null?o.best[i]:Math.min(b,o.best[i]));localStorage.removeItem('weltraum-v1')}}catch(e){}
-  if(location.hash==='#weltraum'){S.look='all';history.replaceState(null,'',location.pathname)}
+
   if(S.screen==='play'&&S.end)note=S.end==='won'?`Geschafft in ${fmt(S.ms)}!`:W().lost;
   if(S.screen==='play'&&S.open.length&&!S.end&&!document.hidden)t0=Date.now();drawMute();show()}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>{save();return S});
